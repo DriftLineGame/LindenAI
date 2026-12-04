@@ -5,7 +5,7 @@
 <script>/* SCODE: paste your Cloudflare Tunnel link here (the S-CUBE reads it from this line too) */ const PROXY_URL = "https://comparative-between-intermediate-bugs.trycloudflare.com";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#21211e">
-<title>SCODE · Home of SCODE projects</title>
+<title>SCODE · Linden Schulz</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="application-name" content="SCODE AI">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20936,224 +20936,541 @@
   setTimeout(maybeNudgeSignIn, reduceMotion ? 600 : 1900);
 })();
 </script>
-<!-- ===================== SCODE HOME (portfolio) =====================
-     This page opens as the home of SCODE projects. The SCODE AI app is
-     still underneath: "Open SCODE AI" uncovers it. -->
+<!-- ===================== SCODE HOME (portfolio v3) =====================
+     Opens as the home of SCODE projects. The SCODE AI app is still underneath:
+     "Open SCODE AI" uncovers it, and the pill at the top brings people back. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  #scode-home{--ink:#f3f1fb; --dim:#a7a4bf; --line:rgba(255,255,255,.09); --card:rgba(255,255,255,.045); --grad:linear-gradient(100deg,#ff5fb0,#8b6bff 52%,#3fc1ff);
-    position:fixed; inset:0; z-index:1500; overflow-y:auto; -webkit-overflow-scrolling:touch; scroll-behavior:smooth;
-    background:#09090f; color:var(--ink); font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased;}
+  #scode-home{--bg:#ffffff; --bg2:#f4f7fb; --ink:#0b1324; --ink2:#4b5568; --ink3:#7a8497; --line:#e3e8f0; --blue:#0a6cff; --blue-d:#0052d6; --blue-soft:#eaf2ff;
+    position:fixed; inset:0; z-index:1500; overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; scroll-behavior:smooth;
+    background:var(--bg); color:var(--ink); font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased; font-size:16px;}
   html.scode-ai-open #scode-home{display:none;}
-  #scode-home *{box-sizing:border-box; margin:0;}
+  #scode-home *{box-sizing:border-box; margin:0; padding:0;}
   #scode-home a{color:inherit; text-decoration:none;}
-  #scode-home .sh-bg{position:absolute; inset:0 0 auto 0; height:760px; pointer-events:none;
-    background:radial-gradient(40% 50% at 18% 8%, rgba(255,95,176,.16), transparent 70%), radial-gradient(45% 55% at 82% 4%, rgba(63,193,255,.14), transparent 70%), radial-gradient(50% 60% at 50% 0%, rgba(139,107,255,.2), transparent 75%);}
-  #scode-home .sh-in{position:relative; max-width:1120px; margin:0 auto; padding:0 20px;}
+  #scode-home .wrap{max-width:1160px; margin:0 auto; padding:0 24px;}
+  @media (max-width:600px){ #scode-home .wrap{padding:0 18px;} }
+
   /* nav */
-  #scode-home nav{display:flex; align-items:center; gap:12px; padding:calc(env(safe-area-inset-top,0px) + 16px) 0 16px;}
-  #scode-home nav img{width:36px; height:36px;}
-  #scode-home nav b{font-weight:900; letter-spacing:.28em; font-size:15px; flex:1;}
-  #scode-home nav a.nl{font-size:14px; font-weight:600; color:var(--dim); padding:8px 10px; border-radius:10px;}
-  #scode-home nav a.nl:hover{color:var(--ink); background:var(--card);}
-  @media (max-width:640px){ #scode-home nav a.nl{display:none;} }
-  /* hero */
-  #scode-home .sh-hero{padding:64px 0 56px; text-align:center;}
-  #scode-home .sh-hero img{width:108px; height:108px; filter:drop-shadow(0 18px 44px rgba(139,107,255,.5)); animation:shPop .9s cubic-bezier(.2,1.35,.3,1) both;}
-  #scode-home .sh-eyebrow{display:inline-block; margin:22px 0 14px; font-size:12px; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:var(--dim);}
-  #scode-home h1{font-size:clamp(36px, 7.4vw, 68px); font-weight:900; letter-spacing:-.04em; line-height:1.02;}
-  #scode-home h1 span, #scode-home .gt{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
-  #scode-home .sh-lead{max-width:600px; margin:18px auto 0; font-size:clamp(16px, 2.2vw, 19px); line-height:1.55; color:var(--dim);}
-  #scode-home .sh-facts{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:26px;}
-  #scode-home .sh-facts span{font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; background:var(--card); border:1px solid var(--line); color:#d6d3ea;}
-  /* sections */
-  #scode-home .sh-sec{padding:18px 0 40px;}
-  #scode-home .sh-label{display:flex; align-items:center; gap:12px; margin-bottom:18px; font-size:12px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:var(--dim);}
-  #scode-home .sh-label::after{content:''; flex:1; height:1px; background:var(--line);}
-  /* project cards */
-  #scode-home .pj{background:var(--card); border:1px solid var(--line); border-radius:28px; overflow:hidden; display:flex; flex-direction:column; animation:shUp .7s ease both;}
-  #scode-home .pj-media{position:relative; aspect-ratio:16/9; background:#05070d; overflow:hidden;}
-  #scode-home .pj-media img, #scode-home .pj-media video{display:block; width:100%; height:100%; object-fit:cover;}
-  #scode-home .pj-body{padding:22px 22px 24px; display:flex; flex-direction:column; gap:12px; flex:1;}
-  #scode-home .pj-head{display:flex; align-items:center; gap:14px;}
-  #scode-home .pj-head img{width:52px; height:52px; border-radius:14px; flex:0 0 auto;}
-  #scode-home .pj-head b{display:block; font-size:24px; font-weight:850; letter-spacing:-.02em; line-height:1.1;}
-  #scode-home .pj-head small{font-size:13.5px; color:var(--dim); font-weight:600;}
-  #scode-home .pj p{font-size:15.5px; line-height:1.55; color:#c9c6dd; flex:1;}
-  #scode-home .pj-tags{display:flex; flex-wrap:wrap; gap:6px;}
-  #scode-home .pj-tags span{font-size:12px; font-weight:700; padding:5px 10px; border-radius:8px; background:rgba(255,255,255,.06); color:#cfcbe6;}
-  #scode-home .pj-btns{display:flex; gap:10px; margin-top:4px;}
-  #scode-home .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 22px; border-radius:999px; font:inherit; font-weight:800; font-size:15.5px; cursor:pointer; border:0; color:var(--ink); transition:transform .15s, background .15s;}
-  #scode-home .btn:active{transform:scale(.97);}
-  #scode-home .btn.pri{flex:1; background:var(--grad); color:#fff; box-shadow:0 10px 28px rgba(139,107,255,.32);}
-  #scode-home .btn.sec{background:rgba(255,255,255,.08); border:1px solid var(--line);}
-  #scode-home .btn.sec:hover{background:rgba(255,255,255,.13);}
-  #scode-home .feat{display:grid; grid-template-columns:1fr; }
-  @media (min-width:900px){
-    #scode-home .feat{grid-template-columns:1.35fr 1fr;}
-    #scode-home .feat .pj-media{aspect-ratio:auto; height:100%; min-height:360px;}
-    #scode-home .feat .pj-body{padding:32px;}
-    #scode-home .feat .pj-head b{font-size:30px;}
+  #scode-home .nav{position:sticky; top:0; z-index:20; height:64px; padding-top:env(safe-area-inset-top,0px); box-sizing:content-box;
+    background:rgba(255,255,255,.82); -webkit-backdrop-filter:blur(14px) saturate(1.4); backdrop-filter:blur(14px) saturate(1.4); border-bottom:1px solid transparent; transition:border-color .3s;}
+  #scode-home .nav.solid{border-bottom-color:var(--line);}
+  #scode-home .nav .wrap{height:64px; display:flex; align-items:center; gap:28px;}
+  #scode-home .nav-brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:17px; letter-spacing:.14em; flex:1;}
+  #scode-home .nav-slot{width:34px; height:34px; flex:0 0 auto;}
+  #scode-home .nav-brand span{opacity:0; transition:opacity .3s;}
+  #scode-home .nav.solid .nav-brand span{opacity:1;}
+  #scode-home .nav a.nl{font-size:15px; font-weight:600; color:var(--ink2);}
+  #scode-home .nav a.nl:hover{color:var(--blue);}
+  #scode-home .nav .cta{font-size:14.5px; font-weight:700; color:#fff; background:var(--blue); padding:10px 16px; border-radius:10px;}
+  #scode-home .nav .cta:hover{background:var(--blue-d);}
+  @media (max-width:760px){ #scode-home .nav a.nl{display:none;} }
+
+  /* the SC logo that starts full screen and settles into the nav */
+  #sh-fly{position:fixed; left:0; top:0; z-index:1520; width:100px; height:100px; transform-origin:0 0; will-change:transform; cursor:pointer; pointer-events:auto;
+    filter:drop-shadow(0 24px 50px rgba(10,60,160,.22));}
+  html.scode-ai-open #sh-fly{display:none;}
+
+  /* intro */
+  #sh-intro{position:relative; height:190vh;}
+  #sh-intro .stick{position:sticky; top:0; height:100vh; overflow:hidden; display:flex; align-items:center; justify-content:center;}
+  #sh-intro .ring{position:absolute; left:50%; top:50%; border-radius:50%; border:1px solid rgba(10,108,255,.16); transform:translate(-50%,-50%); pointer-events:none;}
+  #sh-intro .hero{position:relative; max-width:860px; padding:0 24px; text-align:center; opacity:0;}
+  #sh-intro .eyebrow{font-size:14px; font-weight:700; color:var(--blue); letter-spacing:.02em; margin-bottom:18px;}
+  #sh-intro h1{font-size:clamp(38px, 6.6vw, 76px); line-height:1.04; letter-spacing:-.035em; font-weight:800;}
+  #sh-intro .lead{font-size:clamp(17px, 2vw, 20px); line-height:1.6; color:var(--ink2); max-width:640px; margin:22px auto 0;}
+  #sh-intro .btns{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:34px;}
+  #sh-intro .hint{position:absolute; bottom:calc(env(safe-area-inset-bottom,0px) + 28px); left:50%; transform:translateX(-50%); font-size:13px; font-weight:600; color:var(--ink3); display:flex; flex-direction:column; align-items:center; gap:8px;}
+  #sh-intro .hint i{width:22px; height:34px; border:2px solid #c9d1de; border-radius:12px; position:relative;}
+  #sh-intro .hint i::after{content:''; position:absolute; left:50%; top:6px; width:4px; height:7px; margin-left:-2px; border-radius:2px; background:var(--blue); animation:shHint 1.6s ease-in-out infinite;}
+  @keyframes shHint{0%{transform:translateY(0); opacity:1} 70%{transform:translateY(10px); opacity:0} 100%{opacity:0}}
+
+  /* buttons */
+  #scode-home .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:50px; padding:0 24px; border-radius:12px; font:inherit; font-weight:700; font-size:16px; cursor:pointer; border:1px solid transparent; transition:background .15s, border-color .15s, transform .15s;}
+  #scode-home .btn:active{transform:scale(.98);}
+  #scode-home .btn.pri{background:var(--blue); color:#fff;}
+  #scode-home .btn.pri:hover{background:var(--blue-d);}
+  #scode-home .btn.sec{background:#fff; color:var(--ink); border-color:var(--line);}
+  #scode-home .btn.sec:hover{border-color:#c5cedc;}
+
+  /* section headings */
+  #scode-home .sec-head{padding-top:110px; padding-bottom:46px;}
+  @media (max-width:600px){ #scode-home .sec-head{padding-top:84px; padding-bottom:34px;} }
+  #scode-home .kicker{font-size:14px; font-weight:700; color:var(--blue); margin-bottom:12px;}
+  #scode-home h2{font-size:clamp(32px, 4.4vw, 52px); line-height:1.08; letter-spacing:-.03em; font-weight:800;}
+  #scode-home .sec-head p{font-size:18px; line-height:1.6; color:var(--ink2); max-width:620px; margin-top:16px;}
+
+  /* immersive project scenes */
+  #scode-home .scene{position:relative; height:300vh;}
+  #scode-home .stage{position:sticky; top:0; height:100vh; overflow:hidden;}
+  #scode-home .stage canvas{position:absolute; inset:0; width:100%; height:100%; display:block;}
+  #scode-home .panel{position:absolute; left:max(24px, calc((100vw - 1160px) / 2 + 24px)); top:50%; width:min(440px, calc(100vw - 48px)); transform:translateY(-50%); opacity:0;
+    background:#fff; border-radius:22px; padding:28px; box-shadow:0 30px 80px rgba(6,22,60,.28), 0 2px 6px rgba(6,22,60,.08); will-change:opacity, transform;}
+  #scode-home .scene.light .panel{box-shadow:0 30px 80px rgba(20,40,90,.14), 0 1px 3px rgba(20,40,90,.08); border:1px solid var(--line);}
+  @media (max-width:760px){
+    #scode-home .panel{left:14px; right:14px; width:auto; top:auto; bottom:calc(env(safe-area-inset-bottom,0px) + 14px); transform:none; padding:22px;}
   }
-  #scode-home .grid2{display:grid; grid-template-columns:1fr; gap:20px; margin-top:20px;}
-  @media (min-width:760px){ #scode-home .grid2{grid-template-columns:1fr 1fr;} }
-  #scode-home .pj-media .ai-shot{object-position:top left;}
-  /* about + footer */
-  #scode-home .sh-about{display:grid; grid-template-columns:1fr; gap:14px;}
-  @media (min-width:760px){ #scode-home .sh-about{grid-template-columns:repeat(3,1fr);} }
-  #scode-home .sh-about div{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:20px;}
-  #scode-home .sh-about b{display:block; font-size:16px; margin-bottom:6px;}
-  #scode-home .sh-about p{font-size:14.5px; line-height:1.5; color:var(--dim);}
-  #scode-home footer{border-top:1px solid var(--line); margin-top:10px; padding:26px 0 calc(env(safe-area-inset-bottom,0px) + 30px); display:flex; align-items:center; gap:12px; flex-wrap:wrap; font-size:13.5px; color:var(--dim);}
-  #scode-home footer img{width:26px; height:26px;}
-  #scode-home footer .gt{font-weight:800; margin-left:auto;}
+  #scode-home .panel .num{font-size:13px; font-weight:700; color:var(--ink3); letter-spacing:.04em; margin-bottom:16px; display:flex; justify-content:space-between;}
+  #scode-home .panel .num b{color:var(--blue); font-weight:700;}
+  #scode-home .p-head{display:flex; align-items:center; gap:14px; margin-bottom:14px;}
+  #scode-home .p-head img{width:56px; height:56px; border-radius:15px; flex:0 0 auto;}
+  #scode-home .p-head h3{font-size:30px; font-weight:800; letter-spacing:-.025em; line-height:1.05;}
+  #scode-home .panel p{font-size:16px; line-height:1.6; color:var(--ink2);}
+  #scode-home .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:16px;}
+  #scode-home .chips span{font-size:12.5px; font-weight:600; color:var(--ink2); background:var(--bg2); border:1px solid var(--line); border-radius:999px; padding:5px 11px;}
+  #scode-home .thumb{position:relative; display:block; width:100%; margin-top:18px; border-radius:14px; overflow:hidden; aspect-ratio:16/9; border:0; padding:0; cursor:pointer; background:#061631;}
+  #scode-home .thumb img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s;}
+  #scode-home .thumb:hover img{transform:scale(1.03);}
+  #scode-home .thumb .play{position:absolute; left:14px; bottom:14px; display:flex; align-items:center; gap:10px; color:#fff; font-weight:700; font-size:14px;}
+  #scode-home .thumb .play i{width:40px; height:40px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;}
+  #scode-home .thumb .play i::after{content:''; margin-left:3px; border-left:12px solid var(--blue); border-top:8px solid transparent; border-bottom:8px solid transparent;}
+  #scode-home .panel .btns{display:flex; gap:10px; margin-top:20px;}
+  #scode-home .panel .btns .pri{flex:1;}
+  @media (max-width:760px){
+    #scode-home .p-head img{width:46px; height:46px;} #scode-home .p-head h3{font-size:25px;}
+    #scode-home .panel p{font-size:15px;} #scode-home .thumb{display:none;} #scode-home .chips{display:none;}
+  }
+
+  /* websites */
+  #sh-web{background:var(--bg);}
+  #scode-home .who{display:grid; grid-template-columns:repeat(4, 1fr); gap:18px;}
+  @media (max-width:980px){ #scode-home .who{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ #scode-home .who{grid-template-columns:1fr;} }
+  #scode-home .who div{border:1px solid var(--line); border-radius:18px; padding:24px;}
+  #scode-home .who svg{width:28px; height:28px; stroke:var(--blue); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; margin-bottom:16px;}
+  #scode-home .who b{display:block; font-size:17px; font-weight:700; margin-bottom:6px;}
+  #scode-home .who p{font-size:15px; line-height:1.55; color:var(--ink2);}
+  #scode-home .steps{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-top:18px;}
+  @media (max-width:760px){ #scode-home .steps{grid-template-columns:1fr;} }
+  #scode-home .steps div{background:var(--bg2); border-radius:18px; padding:24px;}
+  #scode-home .steps em{font-style:normal; display:inline-flex; width:30px; height:30px; border-radius:50%; background:var(--blue); color:#fff; font-weight:700; font-size:14px; align-items:center; justify-content:center; margin-bottom:14px;}
+  #scode-home .steps b{display:block; font-size:17px; margin-bottom:6px;}
+  #scode-home .steps p{font-size:15px; line-height:1.55; color:var(--ink2);}
+  #scode-home .web-cta{display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-top:18px; padding:28px; border-radius:18px; background:var(--blue); color:#fff;}
+  #scode-home .web-cta b{font-size:22px; letter-spacing:-.02em;}
+  #scode-home .web-cta span{display:block; font-size:15.5px; opacity:.85; margin-top:4px; font-weight:500;}
+  #scode-home .web-cta .btn{background:#fff; color:var(--blue);}
+
+  /* contact */
+  #sh-contact{background:var(--bg2); margin-top:110px; padding:100px 0 110px;}
+  #scode-home .contact{display:grid; grid-template-columns:1fr 1.15fr; gap:56px; align-items:start;}
+  @media (max-width:860px){ #scode-home .contact{grid-template-columns:1fr; gap:30px;} }
+  #scode-home .contact > div > p{font-size:18px; line-height:1.6; color:var(--ink2); margin-top:16px;}
+  #scode-home .contact .mail{display:inline-flex; margin-top:22px; font-weight:700; color:var(--blue); font-size:16px;}
+  #scode-home form{background:#fff; border:1px solid var(--line); border-radius:22px; padding:28px; display:grid; gap:16px;}
+  #scode-home .row2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:560px){ #scode-home .row2{grid-template-columns:1fr;} #scode-home form{padding:20px;} }
+  #scode-home label{display:grid; gap:7px; font-size:14px; font-weight:600; color:var(--ink);}
+  #scode-home input, #scode-home select, #scode-home textarea{font:inherit; font-size:16px; color:var(--ink); background:#fff; border:1px solid #cfd6e2; border-radius:11px; padding:12px 14px; width:100%; outline:none; transition:border-color .15s, box-shadow .15s;}
+  #scode-home textarea{min-height:140px; resize:vertical; line-height:1.5;}
+  #scode-home input:focus, #scode-home select:focus, #scode-home textarea:focus{border-color:var(--blue); box-shadow:0 0 0 3px rgba(10,108,255,.15);}
+  #scode-home .hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
+  #scode-home .f-status{font-size:15px; line-height:1.5; min-height:0;}
+  #scode-home .f-status.ok{color:#0f7a3c; font-weight:600;}
+  #scode-home .f-status.err{color:#c62828; font-weight:600;}
+  #scode-home .f-status a{color:var(--blue); font-weight:700; text-decoration:underline;}
+
+  /* footer */
+  #scode-home footer{padding:34px 0 calc(env(safe-area-inset-bottom,0px) + 34px); border-top:1px solid var(--line); background:#fff;}
+  #scode-home footer .wrap{display:flex; align-items:center; gap:22px; flex-wrap:wrap; font-size:14.5px; color:var(--ink2);}
+  #scode-home footer img{width:28px; height:28px;}
+  #scode-home footer .grow{flex:1;}
+  #scode-home footer a:hover{color:var(--blue);}
+  #scode-home footer .pw{font-weight:700; color:var(--ink);}
+
   /* details sheet */
-  #sh-dlg{position:fixed; inset:0; z-index:1600; display:none; align-items:flex-end; justify-content:center; background:rgba(4,4,10,.72); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:0;
-    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:#f3f1fb;}
+  #sh-dlg{position:fixed; inset:0; z-index:1600; display:none; align-items:flex-end; justify-content:center; background:rgba(11,19,36,.5); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:#0b1324;}
   #sh-dlg.show{display:flex;}
   @media (min-width:700px){ #sh-dlg{align-items:center; padding:24px;} }
-  #sh-dlg .box{position:relative; width:100%; max-width:680px; max-height:92vh; overflow-y:auto; background:#13121d; border:1px solid rgba(255,255,255,.1); border-radius:28px 28px 0 0; animation:shUp .3s ease both;}
-  @media (min-width:700px){ #sh-dlg .box{border-radius:28px;} }
+  #sh-dlg .box{position:relative; width:100%; max-width:660px; max-height:92vh; overflow-y:auto; background:#fff; border-radius:22px 22px 0 0; animation:shUp .28s ease both; box-shadow:0 30px 90px rgba(0,0,0,.25);}
+  @media (min-width:700px){ #sh-dlg .box{border-radius:22px;} }
   #sh-dlg .box *{box-sizing:border-box;}
-  #sh-dlg .box h2, #sh-dlg .box ul, #sh-dlg .box li, #sh-dlg .box .facts, #sh-dlg .box .media{margin:0;}
-  #sh-dlg .media{aspect-ratio:16/9; background:#000;}
+  #sh-dlg .media{aspect-ratio:16/9; background:#061631; margin:0;}
   #sh-dlg .media img, #sh-dlg .media video{display:block; width:100%; height:100%; object-fit:cover;}
-  #sh-dlg .in{padding:22px 22px calc(env(safe-area-inset-bottom,0px) + 24px);}
-  #sh-dlg h2{font-size:26px; font-weight:900; letter-spacing:-.02em; display:flex; align-items:center; gap:12px;}
-  #sh-dlg h2 img{width:44px; height:44px; border-radius:12px;}
-  #sh-dlg .sub{color:#a7a4bf; font-size:14px; font-weight:600; margin:8px 0 18px;}
-  #sh-dlg p{font-size:15.5px; line-height:1.6; color:#d2cfe4; margin:0 0 12px;}
-  #sh-dlg h3{font-size:12px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:#a7a4bf; margin:24px 0 12px;}
-  #sh-dlg ul{padding-left:0; list-style:none; display:grid; gap:8px;}
-  #sh-dlg li{position:relative; padding-left:22px; font-size:15px; line-height:1.5; color:#d2cfe4;}
-  #sh-dlg li::before{content:''; position:absolute; left:2px; top:.55em; width:9px; height:9px; border-radius:3px; background:linear-gradient(135deg,#ff5fb0,#3fc1ff);}
-  #sh-dlg .facts{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
-  #sh-dlg .facts div{background:rgba(255,255,255,.05); border-radius:14px; padding:10px 12px;}
-  #sh-dlg .facts small{display:block; font-size:11.5px; font-weight:700; color:#a7a4bf; text-transform:uppercase; letter-spacing:.08em;}
-  #sh-dlg .facts b{font-size:14.5px;}
-  #sh-dlg .go{display:flex; margin-top:22px; min-height:50px; align-items:center; justify-content:center; border-radius:999px; font-weight:800; font-size:16px; color:#fff; text-decoration:none; background:linear-gradient(100deg,#ff5fb0,#8b6bff 52%,#3fc1ff); border:0; width:100%; cursor:pointer; font-family:inherit;}
-  #sh-dlg .x{position:absolute; top:12px; right:12px; z-index:2; width:38px; height:38px; border-radius:50%; border:0; background:rgba(0,0,0,.55); color:#fff; font-size:20px; cursor:pointer; line-height:38px;}
+  #sh-dlg .in{padding:26px 26px calc(env(safe-area-inset-bottom,0px) + 28px);}
+  #sh-dlg h2{margin:0; font-size:28px; font-weight:800; letter-spacing:-.025em; display:flex; align-items:center; gap:12px;}
+  #sh-dlg h2 img{width:46px; height:46px; border-radius:12px;}
+  #sh-dlg .sub{color:#7a8497; font-size:14.5px; font-weight:600; margin:10px 0 18px;}
+  #sh-dlg p{font-size:16px; line-height:1.65; color:#4b5568; margin:0 0 14px;}
+  #sh-dlg h3{font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#0a6cff; margin:26px 0 12px;}
+  #sh-dlg ul{margin:0; padding:0; list-style:none; display:grid; gap:10px;}
+  #sh-dlg li{position:relative; padding-left:24px; font-size:15.5px; line-height:1.5; color:#0b1324;}
+  #sh-dlg li::before{content:''; position:absolute; left:3px; top:.5em; width:8px; height:8px; border-radius:50%; background:#0a6cff;}
+  #sh-dlg .facts{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0;}
+  #sh-dlg .facts div{background:#f4f7fb; border-radius:12px; padding:12px 14px;}
+  #sh-dlg .facts small{display:block; font-size:12px; font-weight:600; color:#7a8497; margin-bottom:2px;}
+  #sh-dlg .facts b{font-size:15px;}
+  #sh-dlg .go{display:flex; margin-top:24px; min-height:52px; align-items:center; justify-content:center; border-radius:12px; font-weight:700; font-size:16px; color:#fff; text-decoration:none; background:#0a6cff; border:0; width:100%; cursor:pointer; font-family:inherit;}
+  #sh-dlg .x{position:absolute; top:12px; right:12px; z-index:2; width:38px; height:38px; border-radius:50%; border:0; background:rgba(255,255,255,.92); color:#0b1324; font-size:20px; cursor:pointer; line-height:38px; box-shadow:0 2px 8px rgba(0,0,0,.2);}
+
   /* way back from SCODE AI */
-  #sh-back{position:fixed; z-index:1400; left:50%; top:calc(env(safe-area-inset-top,0px) + 70px); transform:translateX(-50%); display:none; align-items:center; gap:7px; padding:6px 12px 6px 7px; border-radius:999px;
-    background:rgba(20,19,30,.82); border:1px solid rgba(255,255,255,.12); color:#e9e6f6; font:600 12.5px Inter,system-ui,-apple-system,sans-serif; text-decoration:none; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); opacity:.85;}
+  #sh-back{position:fixed; z-index:1400; left:50%; top:calc(env(safe-area-inset-top,0px) + 70px); transform:translateX(-50%); display:none; align-items:center; gap:7px; padding:6px 13px 6px 7px; border-radius:999px;
+    background:#fff; border:1px solid #e3e8f0; color:#0a6cff; font:700 13px Inter,system-ui,-apple-system,sans-serif; text-decoration:none; box-shadow:0 4px 16px rgba(11,19,36,.1);}
   #sh-back img{width:20px; height:20px;}
   html.scode-ai-open #sh-back{display:flex;}
-  @keyframes shPop{from{transform:scale(.6); opacity:0}}
   @keyframes shUp{from{transform:translateY(18px); opacity:0}}
-  @media (prefers-reduced-motion:reduce){ #scode-home *, #sh-dlg .box{animation:none !important;} }
 </style>
 <script>try{ if(sessionStorage.getItem('scode_ai_open') === '1') document.documentElement.classList.add('scode-ai-open'); }catch(e){}</script>
 
-<div id="scode-home" role="main" aria-label="SCODE projects">
-  <div class="sh-bg"></div>
-  <div class="sh-in">
-    <nav>
-      <img src="icon-512.png" alt="">
-      <b>SCODE</b>
-      <a class="nl" href="#sh-work">Projects</a>
-      <a class="nl" href="#sh-about">About</a>
-    </nav>
+<div id="scode-home" role="main" aria-label="SCODE">
+  <header class="nav" id="sh-nav"><div class="wrap">
+    <a class="nav-brand" href="#sh-intro"><i class="nav-slot" id="sh-slot"></i><span>SCODE</span></a>
+    <a class="nl" href="#sh-projects">Projects</a>
+    <a class="nl" href="#sh-web">Websites</a>
+    <a class="nl" href="#sh-contact">Contact</a>
+    <a class="cta" href="#sh-contact" data-topic="Custom website quote">Get a quote</a>
+  </div></header>
 
-    <section class="sh-hero">
-      <img src="icon-512.png" alt="SCODE logo">
-      <div class="sh-eyebrow">Independent studio</div>
-      <h1>Home of <span>SCODE</span> projects</h1>
-      <p class="sh-lead">Games and tools designed, built and run by SCODE. Everything plays free, right in your browser, on any phone or computer.</p>
-      <div class="sh-facts"><span>3 projects</span><span>Free to play</span><span>No download needed</span></div>
-    </section>
+  <section id="sh-intro"><div class="stick">
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+    <div class="hero" id="sh-hero">
+      <div class="eyebrow">Linden Schulz · Canada</div>
+      <h1>Games, tools and websites, built from scratch.</h1>
+      <p class="lead">I'm Linden, an independent developer. I make free games and tools that run in your browser, and I build custom websites for people who need one.</p>
+      <div class="btns"><a class="btn pri" href="#sh-projects">See the projects</a><a class="btn sec" href="#sh-web">Get a website</a></div>
+    </div>
+    <div class="hint" id="sh-hint"><i></i>Scroll</div>
+  </div></section>
 
-    <section class="sh-sec" id="sh-work">
-      <div class="sh-label">Featured</div>
-      <article class="pj feat">
-        <div class="pj-media">
-          <video src="home/driftline-trailer.mp4" poster="home/driftline-trailer.jpg" controls playsinline preload="none" aria-label="Driftline trailer"></video>
-        </div>
-        <div class="pj-body">
-          <div class="pj-head"><img src="home/driftline-logo.svg" alt=""><div><b>Driftline</b><small>GPS fishing game · v4.2</small></div></div>
-          <p>Your real coastline, turned into a fishing game. Walk to real-world hotspots, cast your line and build a collection of more than 1,500 fish, each with its own look.</p>
-          <div class="pj-tags"><span>Real-world GPS</span><span>Multiplayer crews</span><span>Fish Market</span><span>Phone browser</span></div>
-          <div class="pj-btns"><a class="btn pri" href="https://driftlinegame.github.io/Driftline/">Play Driftline</a><button class="btn sec" data-details="driftline">Details</button></div>
-        </div>
-      </article>
-
-      <div class="grid2">
-        <article class="pj" style="animation-delay:.08s">
-          <div class="pj-media"><img src="home/tictactoe3.jpg" alt="Tic-Tac-Toe³ preview" loading="lazy"></div>
-          <div class="pj-body">
-            <div class="pj-head"><img src="home/tictactoe3-icon.png" alt=""><div><b>Tic-Tac-Toe³</b><small>Strategy game · v3.3</small></div></div>
-            <p>Tic-tac-toe inside tic-tac-toe inside tic-tac-toe. Nine Ultimate boards at once, where every move decides where your opponent plays next.</p>
-            <div class="pj-tags"><span>Ranked online</span><span>Play with friends</span><span>3 modes</span></div>
-            <div class="pj-btns"><a class="btn pri" href="https://driftlinegame.github.io/TicTacToe3/">Play Tic-Tac-Toe³</a><button class="btn sec" data-details="ttt">Details</button></div>
-          </div>
-        </article>
-        <article class="pj" style="animation-delay:.16s">
-          <div class="pj-media"><img class="ai-shot" src="shot-wide.jpg" alt="SCODE AI preview" loading="lazy"></div>
-          <div class="pj-body">
-            <div class="pj-head"><img src="icon-512.png" alt=""><div><b>SCODE AI</b><small>AI assistant</small></div></div>
-            <p>A personal AI assistant with its own family of models, built for studying, quick answers and everyday questions, with live tools for search, weather and more.</p>
-            <div class="pj-tags"><span>5 models</span><span>Study &amp; Essay Coach</span><span>Live tools</span></div>
-            <div class="pj-btns"><button class="btn pri" data-open-ai>Open SCODE AI</button><button class="btn sec" data-details="ai">Details</button></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="sh-sec" id="sh-about">
-      <div class="sh-label">About SCODE</div>
-      <div class="sh-about">
-        <div><b>Built end to end</b><p>Design, code, art, servers and trailers are all made in-house, from the first sketch to launch day.</p></div>
-        <div><b>Made for the browser</b><p>No app store and no install. Open a link and play on any phone, tablet or computer.</p></div>
-        <div><b>Always improving</b><p>Projects get regular updates, with every change versioned and listed in each game's What's New.</p></div>
-      </div>
-    </section>
-
-    <footer>
-      <img src="icon-512.png" alt="">
-      <span>© 2026 SCODE</span>
-      <span class="gt">Powered by SCODE</span>
-    </footer>
+  <div class="wrap sec-head" id="sh-projects">
+    <div class="kicker">Projects</div>
+    <h2>Free to play, right in your browser.</h2>
+    <p>No app store and nothing to install. Each one works on a phone, tablet or computer.</p>
   </div>
+
+  <section class="scene" id="sc-ocean"><div class="stage"><canvas></canvas>
+    <div class="panel">
+      <div class="num"><span><b>01</b> &nbsp;Game</span><span>v4.2</span></div>
+      <div class="p-head"><img src="home/driftline-logo.svg" alt=""><h3>Driftline</h3></div>
+      <p>A fishing game played on your real coastline. Walk to GPS hotspots, cast your line and collect from more than 1,500 fish. Join a crew, claim real docks and trade on a live market.</p>
+      <div class="chips"><span>Real-world GPS</span><span>Multiplayer</span><span>Free</span></div>
+      <button class="thumb" data-details="driftline" aria-label="Watch the Driftline trailer"><img src="home/driftline-trailer.jpg" alt="" loading="lazy"><span class="play"><i></i>Watch the trailer</span></button>
+      <div class="btns"><a class="btn pri" href="https://driftlinegame.github.io/Driftline/">Play Driftline</a><button class="btn sec" data-details="driftline">Details</button></div>
+    </div>
+  </div></section>
+
+  <section class="scene light" id="sc-xo"><div class="stage"><canvas></canvas>
+    <div class="panel">
+      <div class="num"><span><b>02</b> &nbsp;Game</span><span>v3.3</span></div>
+      <div class="p-head"><img src="home/tictactoe3-icon.png" alt=""><h3>Tic-Tac-Toe³</h3></div>
+      <p>Tic-tac-toe, three levels deep. Nine Ultimate boards are in play at once, and every move decides where your opponent has to play next.</p>
+      <div class="chips"><span>Ranked online</span><span>Play with friends</span><span>Free</span></div>
+      <button class="thumb" data-details="ttt" aria-label="Watch how to play"><img src="home/tictactoe3.jpg" alt="" loading="lazy"><span class="play" style="color:#0b1324"><i style="box-shadow:0 2px 10px rgba(0,0,0,.15)"></i>How to play</span></button>
+      <div class="btns"><a class="btn pri" href="https://driftlinegame.github.io/TicTacToe3/">Play Tic-Tac-Toe³</a><button class="btn sec" data-details="ttt">Details</button></div>
+    </div>
+  </div></section>
+
+  <section class="scene light" id="sc-ai"><div class="stage"><canvas></canvas>
+    <div class="panel">
+      <div class="num"><span><b>03</b> &nbsp;App</span><span>SCODE 8</span></div>
+      <div class="p-head"><img src="icon-512.png" alt=""><h3>SCODE AI</h3></div>
+      <p>An AI assistant for studying and everyday questions. Five models, an Essay Coach, and tools that look things up for you: web search, weather, scores and ferry times.</p>
+      <div class="chips"><span>5 models</span><span>Essay Coach</span><span>Free account</span></div>
+      <button class="thumb" data-details="ai" aria-label="SCODE AI details" style="background:#f7f6f3"><img src="home/ai-wide.jpg" alt="" loading="lazy" style="object-position:top left"></button>
+      <div class="btns"><button class="btn pri" data-open-ai>Open SCODE AI</button><button class="btn sec" data-details="ai">Details</button></div>
+    </div>
+  </div></section>
+
+  <section id="sh-web">
+    <div class="wrap sec-head">
+      <div class="kicker">Custom websites</div>
+      <h2>Need a website? I'll build it.</h2>
+      <p>Websites and web apps built from scratch, not from a template, and made to work well on phones. Every project starts with a free quote, and pricing stays affordable.</p>
+    </div>
+    <div class="wrap">
+      <div class="who">
+        <div><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13.5V20h14v-6.5"/><path d="M10 20v-4h4v4"/></svg><b>Small businesses</b><p>A clean site with your services, hours or menu, and an easy way for customers to reach you.</p></div>
+        <div><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c.6-.3 1.3-.5 2-.5 2.8 0 4 2 4 5"/></svg><b>Clubs &amp; nonprofits</b><p>Event pages, member info and live widgets that volunteers can keep up to date.</p></div>
+        <div><svg viewBox="0 0 24 24"><path d="M2 8l10-4 10 4-10 4z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 8v6"/></svg><b>Students</b><p>Study sites made for your course, with an optional built-in AI tutor.</p></div>
+        <div><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 14h4"/><path d="M8 17h8"/></svg><b>Personal projects</b><p>Portfolios, event pages, family projects and one-off ideas.</p></div>
+      </div>
+      <div class="steps">
+        <div><em>1</em><b>Tell me what you need</b><p>Send a message with what the site is for and anything you already have, like a logo or photos.</p></div>
+        <div><em>2</em><b>Get a free quote</b><p>I'll reply with a clear price and timeline before any work starts. No surprises later.</p></div>
+        <div><em>3</em><b>Review and launch</b><p>You see the site as it's built and ask for changes. When you're happy, it goes live.</p></div>
+      </div>
+      <div class="web-cta"><div><b>Have a project in mind?</b><span>Quotes are free and there's no obligation.</span></div><a class="btn" href="#sh-contact" data-topic="Custom website quote">Get a free quote</a></div>
+    </div>
+  </section>
+
+  <section id="sh-contact"><div class="wrap contact">
+    <div>
+      <div class="kicker">Contact</div>
+      <h2>Get in touch.</h2>
+      <p>Ask about a website, send feedback on one of the projects, or report a bug. Messages come straight to me.</p>
+      <a class="mail" href="mailto:scodeai2026@gmail.com">scodeai2026@gmail.com</a>
+    </div>
+    <form id="sh-form" novalidate>
+      <div class="row2">
+        <label>Name<input name="name" autocomplete="name" maxlength="80" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+      </div>
+      <label>What's it about?<select name="topic">
+        <option>Custom website quote</option><option>Driftline</option><option>Tic-Tac-Toe³</option><option>SCODE AI</option><option>Something else</option>
+      </select></label>
+      <label>Message<textarea name="message" maxlength="4000" required placeholder="For a website, tell me what it's for and roughly when you need it."></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn pri" type="submit">Send message</button>
+      <div class="f-status" id="sh-status" role="status"></div>
+    </form>
+  </div></section>
+
+  <footer><div class="wrap">
+    <img src="icon-512.png" alt="">
+    <span class="grow">© 2026 Linden Schulz</span>
+    <a href="#sh-projects">Projects</a><a href="#sh-web">Websites</a><a href="#sh-contact">Contact</a>
+    <span class="pw">Powered by SCODE</span>
+  </div></footer>
 </div>
 
+<img id="sh-fly" src="icon-512.png" alt="SCODE" aria-hidden="true">
 <div id="sh-dlg" role="dialog" aria-modal="true"><div class="box"><button class="x" aria-label="Close">×</button><div id="sh-dlg-c"></div></div></div>
 <a id="sh-back" href="#" aria-label="Back to SCODE projects"><img src="icon-512.png" alt="">SCODE projects</a>
 
 <script>
 (function(){
-  var D = {
-    driftline: {
-      name:'Driftline', logo:'home/driftline-logo.svg', sub:'GPS fishing game · Version 4.2 · Free',
-      media:'<video src="home/driftline-trailer.mp4" poster="home/driftline-trailer.jpg" controls playsinline preload="none"></video>',
-      bio:['Driftline turns the coastline around you into a fishing game. Hotspots appear on a real map of your area, and you walk to them in real life to cast your line.',
-           'Every catch is one of more than 1,500 fish, each drawn with its own look, from common catches to abyssal rarities. Join a crew, claim real piers and marinas, trade on a live Fish Market, and climb the leaderboard.'],
-      feats:['Real GPS hotspots on a live map that refresh every 30 minutes','1,500+ fish across six rarities, plus a daily Fish of the Day','Crews, raids, battles and a player-run Fish Market','Bait, traps, gold pots and rod upgrades','A Mailbox with stock reports, news and a hands-on tutorial'],
-      facts:[['Plays on','Any phone browser'],['Price','Free'],['Players','Single and multiplayer'],['Version','4.2']],
-      go:['Play Driftline','https://driftlinegame.github.io/Driftline/']
-    },
-    ttt: {
-      name:'Tic-Tac-Toe³', logo:'home/tictactoe3-icon.png', sub:'Strategy game · Version 3.3 · Free',
-      media:'<video src="https://driftlinegame.github.io/TicTacToe3/tutorial.mp4" poster="home/tictactoe3.jpg" controls playsinline preload="none"></video>',
-      bio:['Tic-Tac-Toe³ takes the classic game three levels deep: a three-by-three grid of Ultimate Tic-Tac-Toe boards, so nine full games are played at once.',
-           'Where you play decides where your opponent must play next, which turns a simple game into real strategy. Play ranked matches online, invite friends with a room code, or learn the rules from the built-in tutorial video.'],
-      feats:['Three modes: Classic, Ultimate and Cubed³','Ranked online matchmaking with ratings and leaderboards','Private rooms to play with friends','Tutorial video, no experience needed'],
-      facts:[['Plays on','Phone or computer'],['Price','Free'],['Players','2, online'],['Version','3.3']],
-      go:['Play Tic-Tac-Toe³','https://driftlinegame.github.io/TicTacToe3/']
-    },
-    ai: {
-      name:'SCODE AI', logo:'icon-512.png', sub:'AI assistant',
-      media:'<img src="shot-wide.jpg" alt="SCODE AI" style="object-position:top left">',
-      bio:['SCODE AI is a personal AI assistant with its own family of models, from General Mini for quick answers to General Ultra for harder questions.',
-           'It is built around studying and everyday help: explain a topic, coach an essay, read a photo, or pull in live search, weather, scores and ferry times.'],
-      feats:['Five models, from General Mini to General Ultra','Study tools and an Essay Coach','Live search, weather, sports scores and ferries','Reads photos and keeps your chat history'],
-      facts:[['Runs on','Phone or computer'],['Account','Free sign-up'],['Models','5'],['Made by','SCODE']],
-      go:['Open SCODE AI', null]
+  var home = document.getElementById('scode-home');
+  if(!home) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fly = document.getElementById('sh-fly'), slot = document.getElementById('sh-slot'), nav = document.getElementById('sh-nav');
+  var hero = document.getElementById('sh-hero'), hint = document.getElementById('sh-hint'), rings = home.querySelectorAll('#sh-intro .ring');
+  var clamp = function(v, a, b){ return v < a ? a : v > b ? b : v; };
+  var ease = function(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2; };
+  var W = innerWidth, H = innerHeight;
+
+  /* ---------- intro: the SC logo fills the screen, then settles into the nav ---------- */
+  function intro(){
+    var y = home.scrollTop, t = ease(clamp(y / (H * 0.75), 0, 1));
+    var big = Math.min(W * 0.62, H * 0.56, 520);
+    var s = slot.getBoundingClientRect();
+    var size = big + (s.width - big) * t;
+    var x0 = (W - big) / 2, y0 = (H - big) / 2 - H * 0.02;
+    var x = x0 + (s.left - x0) * t, yy = y0 + (s.top - y0) * t;
+    fly.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + yy.toFixed(1) + 'px,0) scale(' + (size / 100).toFixed(4) + ')';
+    fly.style.filter = 'drop-shadow(0 ' + (24 * (1 - t) + 2) + 'px ' + (50 * (1 - t) + 4) + 'px rgba(10,60,160,' + (0.22 * (1 - t) + 0.08) + '))';
+    var h = clamp((y / H - 0.42) / 0.38, 0, 1);
+    hero.style.opacity = h.toFixed(3);
+    hero.style.transform = 'translateY(' + ((1 - h) * 40).toFixed(1) + 'px)';
+    hint.style.opacity = clamp(1 - y / (H * 0.2), 0, 1).toFixed(3);
+    for(var i = 0; i < rings.length; i++){
+      var r = big * (1.25 + i * 0.42) * (1 + t * (1.6 + i * 0.5));
+      rings[i].style.width = rings[i].style.height = r.toFixed(0) + 'px';
+      rings[i].style.opacity = ((1 - t) * (0.9 - i * 0.22)).toFixed(3);
     }
+    nav.classList.toggle('solid', t > 0.98);
+  }
+  fly.addEventListener('click', function(){ home.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+
+  /* ---------- scenes ---------- */
+  function rnd(a, b){ return a + Math.random() * (b - a); }
+  function Scene(id, draw, init){
+    var sec = document.getElementById(id);
+    this.sec = sec; this.cv = sec.querySelector('canvas'); this.panel = sec.querySelector('.panel');
+    this.ctx = this.cv.getContext('2d'); this.draw = draw; this.state = init ? init() : {};
+  }
+  Scene.prototype.size = function(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.cv.width = Math.round(W * dpr); this.cv.height = Math.round(H * dpr);
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  Scene.prototype.progress = function(){
+    var r = this.sec.getBoundingClientRect();
+    return { p: clamp(-r.top / (r.height - H), 0, 1), visible: r.top < H && r.bottom > 0 };
+  };
+  Scene.prototype.panelFx = function(p){
+    var a = clamp((p - 0.1) / 0.14, 0, 1) * clamp((0.96 - p) / 0.12, 0, 1);
+    var mobile = W <= 760, dy = (1 - clamp((p - 0.1) / 0.14, 0, 1)) * 40 - (1 - clamp((0.96 - p) / 0.12, 0, 1)) * 30;
+    this.panel.style.opacity = a.toFixed(3);
+    this.panel.style.transform = mobile ? 'translateY(' + dy.toFixed(1) + 'px)' : 'translateY(calc(-50% + ' + dy.toFixed(1) + 'px))';
+    this.panel.style.pointerEvents = a > 0.5 ? 'auto' : 'none';
+  };
+
+  /* 01 Driftline: dive from the surface into the sea */
+  var FISH_COL = ['#ffb340', '#ff6f61', '#ffd84d', '#7fe3ff', '#ffffff', '#ff9ec4', '#9ff0c4'];
+  function oceanInit(){
+    var fish = [], bub = [], i;
+    for(i = 0; i < 26; i++) fish.push({ x: rnd(0, 1), wy: rnd(0.15, 2.6), z: rnd(0.45, 1.25), sp: rnd(0.02, 0.06), dir: Math.random() < 0.5 ? -1 : 1, c: FISH_COL[i % FISH_COL.length], ph: rnd(0, 6.28), shape: rnd(0.32, 0.5) });
+    for(i = 0; i < 60; i++) bub.push({ x: rnd(0, 1), y: rnd(0, 1), r: rnd(1, 3.5), sp: rnd(0.03, 0.09) });
+    return { fish: fish, bub: bub };
+  }
+  function lerpC(a, b, t){ return [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)]; }
+  function rgb(c, al){ return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (al == null ? 1 : al) + ')'; }
+  function drawOcean(g, st, p, t){
+    var surf = H * (0.62 - p * 1.6);                 // the water surface rises out of view as you dive
+    var deep = clamp(p * 1.15, 0, 1);
+    var top = lerpC([88, 190, 255], [8, 56, 138], deep), bot = lerpC([12, 96, 200], [2, 16, 46], deep);
+    if(surf > 0){
+      var sky = g.createLinearGradient(0, 0, 0, surf);
+      sky.addColorStop(0, '#ffffff'); sky.addColorStop(1, '#dcefff');
+      g.fillStyle = sky; g.fillRect(0, 0, W, surf);
+    }
+    var y0 = Math.max(0, surf);
+    var wg = g.createLinearGradient(0, y0, 0, H);
+    wg.addColorStop(0, rgb(top)); wg.addColorStop(1, rgb(bot));
+    g.fillStyle = wg; g.fillRect(0, y0, W, H - y0);
+    if(surf > -20 && surf < H){                       // wavy surface line
+      g.beginPath(); g.moveTo(0, surf);
+      for(var x = 0; x <= W; x += 16) g.lineTo(x, surf + Math.sin(x * 0.018 + t * 1.6) * 5 + Math.sin(x * 0.007 - t) * 4);
+      g.lineTo(W, surf - 40); g.lineTo(0, surf - 40); g.closePath();
+      var sk = g.createLinearGradient(0, surf - 40, 0, surf); sk.addColorStop(0, '#ffffff'); sk.addColorStop(1, '#dcefff');
+      g.fillStyle = sk; g.fill();
+      g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 2; g.beginPath();
+      for(x = 0; x <= W; x += 16) g[x ? 'lineTo' : 'moveTo'](x, surf + Math.sin(x * 0.018 + t * 1.6) * 5 + Math.sin(x * 0.007 - t) * 4);
+      g.stroke();
+    }
+    g.save(); g.globalCompositeOperation = 'lighter';  // light rays from above
+    var rayA = 0.10 * (1 - deep * 0.8);
+    for(var i = 0; i < 6; i++){
+      var rx = W * (0.12 + i * 0.17) + Math.sin(t * 0.3 + i) * 30, rw = 60 + i % 3 * 40;
+      var rg = g.createLinearGradient(0, y0, 0, H); rg.addColorStop(0, 'rgba(180,225,255,' + rayA + ')'); rg.addColorStop(1, 'rgba(180,225,255,0)');
+      g.fillStyle = rg; g.beginPath(); g.moveTo(rx, y0); g.lineTo(rx + rw, y0); g.lineTo(rx + rw * 2.6 + 120, H); g.lineTo(rx + 120, H); g.closePath(); g.fill();
+    }
+    g.restore();
+    var cam = p * 1.9;                                 // fish live at "world" depths and scroll past as you sink
+    st.fish.forEach(function(f){
+      f.x += f.sp * f.dir * 0.016 * (reduce ? 0 : 1);
+      if(f.x > 1.15) f.x = -0.15; if(f.x < -0.15) f.x = 1.15;
+      var sy = (f.wy - cam) * H * 0.62 + H * 0.5;
+      if(sy < y0 + 10 || sy > H + 60) return;
+      var L = (W < 700 ? 54 : 74) * f.z, sx = f.x * W, wig = Math.sin(t * 6 * f.sp * 20 + f.ph) * 0.22;
+      g.save(); g.translate(sx, sy + Math.sin(t * 1.3 + f.ph) * 6); g.scale(f.dir, 1);
+      g.globalAlpha = clamp(0.35 + f.z * 0.6, 0, 1) * clamp((sy - y0) / 60, 0, 1);
+      g.fillStyle = f.c;
+      g.beginPath(); g.ellipse(0, 0, L * 0.5, L * f.shape * 0.5, 0, 0, 6.283); g.fill();
+      g.beginPath(); g.moveTo(-L * 0.42, 0); g.lineTo(-L * 0.78, -L * (0.24 + wig * 0.3)); g.lineTo(-L * 0.72, 0); g.lineTo(-L * 0.78, L * (0.24 - wig * 0.3)); g.closePath(); g.fill();
+      g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.ellipse(L * 0.05, -L * f.shape * 0.18, L * 0.28, L * f.shape * 0.12, 0, 0, 6.283); g.fill();
+      g.fillStyle = '#061631'; g.beginPath(); g.arc(L * 0.3, -L * 0.05, L * 0.055, 0, 6.283); g.fill();
+      g.restore();
+    });
+    g.fillStyle = 'rgba(255,255,255,.55)';
+    st.bub.forEach(function(b){
+      b.y -= b.sp * 0.016 * (reduce ? 0 : 1); if(b.y < -0.05){ b.y = 1.05; b.x = rnd(0, 1); }
+      var by = b.y * H; if(by < y0) return;
+      g.globalAlpha = 0.5; g.beginPath(); g.arc(b.x * W + Math.sin(t * 2 + b.y * 9) * 4, by, b.r, 0, 6.283); g.fill();
+    });
+    g.globalAlpha = 1;
+  }
+
+  /* 02 Tic-Tac-Toe³: fly through a field of X's and O's */
+  function xoInit(){
+    var a = [];
+    for(var i = 0; i < 200; i++) a.push({ x: rnd(-2.4, 2.4), y: rnd(-1.5, 1.5), z: rnd(0, 8), k: i % 9 === 0 ? 'g' : (Math.random() < 0.5 ? 'x' : 'o'), r: rnd(0, 6.28), vr: rnd(-0.4, 0.4) });
+    return { g: a };
+  }
+  function drawXO(g, st, p, t){
+    var bg = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.75);
+    bg.addColorStop(0, '#ffffff'); bg.addColorStop(1, '#e9eff8');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    var cam = p * 9 + (reduce ? 0 : t * 0.12), f = Math.min(W, H) * 0.9, list = [];
+    st.g.forEach(function(o){
+      var z = ((o.z - cam) % 8 + 8) % 8 + 0.35;
+      list.push({ o: o, z: z });
+    });
+    list.sort(function(a, b){ return b.z - a.z; });
+    list.forEach(function(it){
+      var o = it.o, z = it.z, sx = W / 2 + o.x / z * f * 0.5, sy = H / 2 + o.y / z * f * 0.5, s = 34 / z * (Math.min(W, H) / 800 + 0.4);
+      if(sx < -s * 2 || sx > W + s * 2 || sy < -s * 2 || sy > H + s * 2) return;
+      var fog = Math.pow(clamp(1 - z / 7, 0, 1), 1.4) * clamp((z - 0.35) / 0.5, 0, 1);
+      if(fog < 0.04) return;
+      g.save(); g.translate(sx, sy); g.rotate(o.r + (reduce ? 0 : t * o.vr)); g.globalAlpha = fog; g.lineCap = 'round';
+      if(o.k === 'x'){
+        g.strokeStyle = '#0a6cff'; g.lineWidth = s * 0.16;
+        g.beginPath(); g.moveTo(-s * 0.4, -s * 0.4); g.lineTo(s * 0.4, s * 0.4); g.moveTo(s * 0.4, -s * 0.4); g.lineTo(-s * 0.4, s * 0.4); g.stroke();
+      } else if(o.k === 'o'){
+        g.strokeStyle = '#0b1324'; g.lineWidth = s * 0.15;
+        g.beginPath(); g.arc(0, 0, s * 0.4, 0, 6.283); g.stroke();
+      } else {
+        g.strokeStyle = 'rgba(11,19,36,.35)'; g.lineWidth = s * 0.05; var q = s * 1.4;
+        g.beginPath(); g.moveTo(-q / 6, -q / 2); g.lineTo(-q / 6, q / 2); g.moveTo(q / 6, -q / 2); g.lineTo(q / 6, q / 2);
+        g.moveTo(-q / 2, -q / 6); g.lineTo(q / 2, -q / 6); g.moveTo(-q / 2, q / 6); g.lineTo(q / 2, q / 6); g.stroke();
+      }
+      g.restore();
+    });
+    g.globalAlpha = 1;
+  }
+
+  /* 03 SCODE AI: drift through a sky of chat messages */
+  function aiInit(){
+    var a = [];
+    for(var i = 0; i < 70; i++){
+      var user = Math.random() < 0.38;
+      a.push({ x: rnd(-2.2, 2.2), y: rnd(-1.4, 1.4), z: rnd(0, 7), w: rnd(150, 300), lines: 1 + Math.floor(rnd(0, 3)), user: user, ph: rnd(0, 6.28) });
+    }
+    return { b: a };
+  }
+  function rr(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function drawAI(g, st, p, t){
+    var bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#f7f9fd'); bg.addColorStop(1, '#eaf1fb');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    var cam = p * 8 + (reduce ? 0 : t * 0.08), f = Math.min(W, H) * 0.9, list = [];
+    st.b.forEach(function(b){ list.push({ b: b, z: ((b.z - cam) % 7 + 7) % 7 + 0.45 }); });
+    list.sort(function(a, b){ return b.z - a.z; });
+    list.forEach(function(it){
+      var b = it.b, z = it.z, k = (Math.min(W, H) / 900 + 0.45) / z;
+      var w = b.w * k, lh = 13 * k, h = (22 + b.lines * 18) * k, sx = W / 2 + b.x / z * f * 0.55 - w / 2, sy = H / 2 + (b.y + Math.sin(t * 0.6 + b.ph) * 0.03) / z * f * 0.55 - h / 2;
+      if(sx > W || sx + w < 0 || sy > H || sy + h < 0) return;
+      g.globalAlpha = clamp(1 - z / 7.4, 0, 1) * clamp((z - 0.45) / 0.5, 0, 1);
+      g.fillStyle = 'rgba(20,40,90,.08)'; rr(g, sx + 2 * k, sy + 6 * k, w, h, 16 * k); g.fill();
+      g.fillStyle = b.user ? '#0a6cff' : '#ffffff'; rr(g, sx, sy, w, h, 16 * k); g.fill();
+      if(!b.user){ g.strokeStyle = '#dfe6f1'; g.lineWidth = Math.max(0.5, k); g.stroke(); }
+      g.fillStyle = b.user ? 'rgba(255,255,255,.75)' : '#d6deea';
+      for(var l = 0; l < b.lines; l++){ var lw = (l === b.lines - 1 ? 0.55 : 0.85) * (w - 32 * k); rr(g, sx + 16 * k, sy + (14 + l * 18) * k, lw, lh * 0.7, lh * 0.35); g.fill(); }
+    });
+    g.globalAlpha = 1;
+  }
+
+  var scenes = [new Scene('sc-ocean', drawOcean, oceanInit), new Scene('sc-xo', drawXO, xoInit), new Scene('sc-ai', drawAI, aiInit)];
+  function resize(){ W = innerWidth; H = innerHeight; scenes.forEach(function(s){ s.size(); }); }
+  resize();
+  addEventListener('resize', resize);
+
+  var t0 = performance.now(), needs = true;
+  home.addEventListener('scroll', function(){ needs = true; }, { passive: true });
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(document.documentElement.classList.contains('scode-ai-open') || document.hidden) return;
+    var t = (now - t0) / 1000;
+    if(needs || !reduce){ intro(); }
+    scenes.forEach(function(s){
+      var pr = s.progress();
+      if(!pr.visible) return;
+      if(!reduce || needs){ s.draw(s.ctx, s.state, pr.p, t); s.panelFx(pr.p); }
+    });
+    needs = false;
+  }
+  requestAnimationFrame(frame);
+
+  /* ---------- details sheet ---------- */
+  var D = {
+    driftline: { name:'Driftline', logo:'home/driftline-logo.svg', sub:'GPS fishing game · Version 4.2 · Free',
+      media:'<video src="home/driftline-trailer.mp4" poster="home/driftline-trailer.jpg" controls playsinline autoplay></video>',
+      bio:['Driftline turns the coastline around you into a fishing game. Hotspots appear on a real map of your area, and you walk to them in real life to cast your line.',
+           'There are more than 1,500 fish to catch, each drawn with its own look, from common catches to abyssal rarities. You can join a crew, claim real piers and marinas, trade on a live Fish Market and climb the leaderboard.'],
+      feats:['GPS hotspots on a live map, refreshed every 30 minutes','1,500+ fish across six rarities, plus a daily Fish of the Day','Crews, raids, battles and a player-run market','Bait, traps, gold pots and rod upgrades'],
+      facts:[['Plays on','Any phone browser'],['Price','Free'],['Players','Single and multiplayer'],['Version','4.2']],
+      go:['Play Driftline','https://driftlinegame.github.io/Driftline/'] },
+    ttt: { name:'Tic-Tac-Toe³', logo:'home/tictactoe3-icon.png', sub:'Strategy game · Version 3.3 · Free',
+      media:'<video src="https://driftlinegame.github.io/TicTacToe3/tutorial.mp4" poster="home/tictactoe3.jpg" controls playsinline></video>',
+      bio:['Tic-Tac-Toe³ takes the classic game three levels deep: a three-by-three grid of Ultimate Tic-Tac-Toe boards, so nine full games are played at once.',
+           'Where you play decides where your opponent has to play next, which turns a simple game into real strategy. Play ranked matches online or invite a friend with a room code.'],
+      feats:['Three modes: Classic, Ultimate and Cubed³','Ranked matchmaking with ratings and leaderboards','Private rooms for playing with friends','A tutorial video that teaches the rules in minutes'],
+      facts:[['Plays on','Phone or computer'],['Price','Free'],['Players','2, online'],['Version','3.3']],
+      go:['Play Tic-Tac-Toe³','https://driftlinegame.github.io/TicTacToe3/'] },
+    ai: { name:'SCODE AI', logo:'icon-512.png', sub:'AI assistant · SCODE 8',
+      media:'<img src="home/ai-wide.jpg" alt="SCODE AI" style="object-position:top left">',
+      bio:['SCODE AI is an AI assistant built for studying and everyday questions, with its own family of five models from General Mini to General Ultra.',
+           'It can coach an essay, explain a topic, read a photo, and look things up on its own: web search, weather, sports scores and ferry times. Bit, an 8-bit buddy, keeps you company while it thinks.'],
+      feats:['Five models, from quick answers to harder questions','Essay Coach and study tools','Automatic search, weather, scores and ferries','Scheduled tasks and alerts that land in your inbox'],
+      facts:[['Runs on','Phone or computer'],['Account','Free'],['Models','5'],['Made by','SCODE']],
+      go:['Open SCODE AI', null] }
   };
   var dlg = document.getElementById('sh-dlg'), c = document.getElementById('sh-dlg-c');
   function esc(s){ return String(s).replace(/[&<>"]/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
   function open(id){
     var d = D[id]; if(!d) return;
-    c.innerHTML = '<div class="media">' + d.media + '</div><div class="in">' +
-      '<h2><img src="' + d.logo + '" alt="" style="object-fit:cover">' + esc(d.name) + '</h2><div class="sub">' + esc(d.sub) + '</div>' +
+    c.innerHTML = '<div class="media">' + d.media + '</div><div class="in"><h2><img src="' + d.logo + '" alt="">' + esc(d.name) + '</h2><div class="sub">' + esc(d.sub) + '</div>' +
       d.bio.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('') +
       '<h3>Highlights</h3><ul>' + d.feats.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
       '<h3>At a glance</h3><div class="facts">' + d.facts.map(function(f){ return '<div><small>' + esc(f[0]) + '</small><b>' + esc(f[1]) + '</b></div>'; }).join('') + '</div>' +
@@ -21162,17 +21479,50 @@
   }
   function close(){ c.querySelectorAll('video').forEach(function(v){ try{ v.pause(); }catch(e){} }); dlg.classList.remove('show'); c.innerHTML = ''; }
   document.addEventListener('click', function(e){
-    var t = e.target.closest && e.target.closest('[data-details],[data-open-ai],#sh-back');
+    var t = e.target.closest && e.target.closest('[data-details],[data-open-ai],#sh-back,[data-topic]');
     if(t && t.hasAttribute('data-details')){ open(t.getAttribute('data-details')); return; }
     if(t && t.hasAttribute('data-open-ai')){ e.preventDefault(); openAI(); return; }
     if(t && t.id === 'sh-back'){ e.preventDefault(); try{ sessionStorage.removeItem('scode_ai_open'); }catch(_){} location.reload(); return; }
+    if(t && t.hasAttribute('data-topic')){ var sel = document.querySelector('#sh-form select'); if(sel) sel.value = t.getAttribute('data-topic'); }
     if(e.target === dlg || (e.target.closest && e.target.closest('#sh-dlg .x'))) close();
   });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && dlg.classList.contains('show')) close(); });
 
-  /* Saved SCODE AI chats live in IndexedDB while the home page is showing, so the small
-     storage space this site shares with Driftline and the other projects stays free.
-     Opening SCODE AI puts them back first, so nobody loses a chat. */
+  /* ---------- contact form: sent through the Driftline server; email app as a backup ---------- */
+  var form = document.getElementById('sh-form'), status = document.getElementById('sh-status');
+  function say(msg, cls){ status.className = 'f-status ' + (cls || ''); status.innerHTML = msg; }
+  function mailtoLink(f){
+    var body = f.message + '\n\n' + f.name + '\n' + f.email;
+    return 'mailto:scodeai2026@gmail.com?subject=' + encodeURIComponent('SCODE: ' + f.topic) + '&body=' + encodeURIComponent(body);
+  }
+  function withTimeout(ms){ var a = window.AbortController ? new AbortController() : null; if(a) setTimeout(function(){ a.abort(); }, ms); return a ? a.signal : undefined; }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var fd = new FormData(form), f = {};
+    fd.forEach(function(v, k){ f[k] = String(v).trim(); });
+    if(!f.name) return say('Please add your name.', 'err');
+    if(!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(f.email)) return say('Please check your email address.', 'err');
+    if(f.message.length < 10) return say('Please write a little more in your message.', 'err');
+    var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…'; say('');
+    var offline = function(){
+      say('The message server is offline right now. <a href="' + mailtoLink(f) + '">Send it by email instead</a>. Your message is already filled in.', 'err');
+    };
+    fetch('https://driftlinegame.github.io/Driftline/server.json', { cache: 'no-store', signal: withTimeout(6000) })
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(!j || !j.server) throw new Error('offline');
+        return fetch(String(j.server).replace(/\/+$/, '') + '/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(f), signal: withTimeout(12000) });
+      })
+      .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+      .then(function(res){
+        if(res.ok && res.d && res.d.ok){ form.reset(); say('Thanks, ' + esc(f.name.split(' ')[0]) + '. Your message is on its way, and I\'ll reply to ' + esc(f.email) + '.', 'ok'); }
+        else say(esc((res.d && res.d.error) || 'Something went wrong.') + ' You can also <a href="' + mailtoLink(f) + '">send it by email</a>.', 'err');
+      })
+      .catch(offline)
+      .then(function(){ btn.disabled = false; btn.textContent = 'Send message'; });
+  });
+
+  /* ---------- SCODE AI chats: kept in IndexedDB while the home page shows, put back when the app opens ---------- */
   function idb(cb){ try{ var r = indexedDB.open('scode-archive', 1); r.onupgradeneeded = function(){ r.result.createObjectStore('chats'); }; r.onsuccess = function(){ cb(r.result); }; r.onerror = function(){ cb(null); }; }catch(e){ cb(null); } }
   function chatKeys(){ var k = []; try{ for(var i = 0; i < localStorage.length; i++){ if(/^scode_chats_/.test(localStorage.key(i))) k.push(localStorage.key(i)); } }catch(e){} return k; }
   function archive(){
