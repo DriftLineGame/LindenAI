@@ -20954,7 +20954,7 @@
 
   /* nav */
   #scode-home .nav{position:sticky; top:0; z-index:20; height:64px; padding-top:env(safe-area-inset-top,0px); box-sizing:content-box;
-    background:rgba(255,255,255,.82); -webkit-backdrop-filter:blur(14px) saturate(1.4); backdrop-filter:blur(14px) saturate(1.4); border-bottom:1px solid transparent; transition:border-color .3s;}
+    background:#fff; border-bottom:1px solid transparent; transition:border-color .3s; transform:translateZ(0); -webkit-transform:translateZ(0);}
   #scode-home .nav.solid{border-bottom-color:var(--line);}
   #scode-home .nav .wrap{height:64px; display:flex; align-items:center; gap:28px;}
   #scode-home .nav-brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:17px; letter-spacing:.14em; flex:1;}
@@ -20968,8 +20968,9 @@
   @media (max-width:760px){ #scode-home .nav a.nl{display:none;} }
 
   /* the SC logo that starts full screen and settles into the nav */
-  #sh-fly{position:fixed; left:0; top:0; z-index:1520; width:100px; height:100px; transform-origin:0 0; will-change:transform; cursor:pointer; pointer-events:auto;
-    filter:drop-shadow(0 24px 50px rgba(10,60,160,.22));}
+  #sh-fly{position:fixed; left:0; top:0; z-index:1520; width:600px; height:600px; transform-origin:0 0; will-change:transform; cursor:pointer; pointer-events:auto; backface-visibility:hidden; -webkit-backface-visibility:hidden;}
+  #sh-fly img{display:block; width:100%; height:100%;}
+  #sh-fly .glow{position:absolute; left:8%; right:8%; bottom:-6%; height:24%; border-radius:50%; background:radial-gradient(closest-side, rgba(20,70,170,.22), transparent); will-change:opacity;}
   html.scode-ai-open #sh-fly{display:none;}
 
   /* intro */
@@ -21225,7 +21226,7 @@
   </div></footer>
 </div>
 
-<img id="sh-fly" src="icon-512.png" alt="SCODE" aria-hidden="true">
+<div id="sh-fly" aria-hidden="true"><div class="glow"></div><img src="home/sc-logo.webp" alt="SCODE" decoding="async"></div>
 <div id="sh-dlg" role="dialog" aria-modal="true"><div class="box"><button class="x" aria-label="Close">×</button><div id="sh-dlg-c"></div></div></div>
 <a id="sh-back" href="#" aria-label="Back to SCODE projects"><img src="icon-512.png" alt="">SCODE projects</a>
 
@@ -21238,18 +21239,23 @@
   var hero = document.getElementById('sh-hero'), hint = document.getElementById('sh-hint'), rings = home.querySelectorAll('#sh-intro .ring');
   var clamp = function(v, a, b){ return v < a ? a : v > b ? b : v; };
   var ease = function(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2; };
-  var W = innerWidth, H = innerHeight;
+  var W = innerWidth, H = innerHeight, needs = true;
 
   /* ---------- intro: the SC logo fills the screen, then settles into the nav ---------- */
-  function intro(){
-    var y = home.scrollTop, t = ease(clamp(y / (H * 0.75), 0, 1));
-    var big = Math.min(W * 0.62, H * 0.56, 520);
-    var s = slot.getBoundingClientRect();
+  var slotBox = { left: 24, top: 15, width: 34 }, lastY = -1, glow = fly.querySelector('.glow');
+  function measureSlot(){ var r = slot.getBoundingClientRect(); slotBox = { left: r.left, top: r.top + home.scrollTop * 0, width: r.width }; }
+  function intro(y){
+    if(y === lastY) return;
+    if(y > H * 1.6 && lastY > H * 1.6){ lastY = y; return; }
+    lastY = y;
+    var t = ease(clamp(y / (H * 0.75), 0, 1));
+    var big = Math.min(W * 0.62, H * 0.56, 560);
+    var s = slotBox;
     var size = big + (s.width - big) * t;
     var x0 = (W - big) / 2, y0 = (H - big) / 2 - H * 0.02;
     var x = x0 + (s.left - x0) * t, yy = y0 + (s.top - y0) * t;
-    fly.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + yy.toFixed(1) + 'px,0) scale(' + (size / 100).toFixed(4) + ')';
-    fly.style.filter = 'drop-shadow(0 ' + (24 * (1 - t) + 2) + 'px ' + (50 * (1 - t) + 4) + 'px rgba(10,60,160,' + (0.22 * (1 - t) + 0.08) + '))';
+    fly.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + yy.toFixed(2) + 'px,0) scale(' + (size / 600).toFixed(5) + ')';
+    glow.style.opacity = (1 - t).toFixed(3);
     var h = clamp((y / H - 0.42) / 0.38, 0, 1);
     hero.style.opacity = h.toFixed(3);
     hero.style.transform = 'translateY(' + ((1 - h) * 40).toFixed(1) + 'px)';
@@ -21259,7 +21265,7 @@
       rings[i].style.width = rings[i].style.height = r.toFixed(0) + 'px';
       rings[i].style.opacity = ((1 - t) * (0.9 - i * 0.22)).toFixed(3);
     }
-    nav.classList.toggle('solid', t > 0.98);
+    var solid = t > 0.98; if(solid !== nav.classList.contains('solid')) nav.classList.toggle('solid', solid);
   }
   fly.addEventListener('click', function(){ home.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
 
@@ -21271,13 +21277,14 @@
     this.ctx = this.cv.getContext('2d'); this.draw = draw; this.state = init ? init() : {};
   }
   Scene.prototype.size = function(){
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min(window.devicePixelRatio || 1, W * H > 900000 ? 1.5 : 2);
     this.cv.width = Math.round(W * dpr); this.cv.height = Math.round(H * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
-  Scene.prototype.progress = function(){
-    var r = this.sec.getBoundingClientRect();
-    return { p: clamp(-r.top / (r.height - H), 0, 1), visible: r.top < H && r.bottom > 0 };
+  Scene.prototype.measure = function(){ this.top = this.sec.offsetTop; this.h = this.sec.offsetHeight; };
+  Scene.prototype.progress = function(y){
+    var top = this.top - y;
+    return { p: clamp(-top / (this.h - H), 0, 1), visible: top < H && top + this.h > 0 };
   };
   Scene.prototype.panelFx = function(p){
     var a = clamp((p - 0.1) / 0.14, 0, 1) * clamp((0.96 - p) / 0.12, 0, 1);
@@ -21422,19 +21429,20 @@
   }
 
   var scenes = [new Scene('sc-ocean', drawOcean, oceanInit), new Scene('sc-xo', drawXO, xoInit), new Scene('sc-ai', drawAI, aiInit)];
-  function resize(){ W = innerWidth; H = innerHeight; scenes.forEach(function(s){ s.size(); }); }
+  function resize(){ W = innerWidth; H = innerHeight; scenes.forEach(function(s){ s.size(); s.measure(); }); measureSlot(); lastY = -1; needs = true; }
   resize();
   addEventListener('resize', resize);
+  setTimeout(resize, 600);   // fonts and pictures can shift the layout a little after load
 
-  var t0 = performance.now(), needs = true;
+  var t0 = performance.now();
   home.addEventListener('scroll', function(){ needs = true; }, { passive: true });
   function frame(now){
     requestAnimationFrame(frame);
     if(document.documentElement.classList.contains('scode-ai-open') || document.hidden) return;
-    var t = (now - t0) / 1000;
-    if(needs || !reduce){ intro(); }
+    var t = (now - t0) / 1000, y = home.scrollTop;
+    intro(y);
     scenes.forEach(function(s){
-      var pr = s.progress();
+      var pr = s.progress(y);
       if(!pr.visible) return;
       if(!reduce || needs){ s.draw(s.ctx, s.state, pr.p, t); s.panelFx(pr.p); }
     });
